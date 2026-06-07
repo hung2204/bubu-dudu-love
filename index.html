@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bubu & Dudu - Hành Trình Yêu Thương 💕</title>
+    <!-- Font chữ tròn trịa đáng yêu từ Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
+    <!-- FontAwesome để lấy các icon xinh xắn -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- File CSS chính -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Hiệu ứng trái tim rơi trên nền (được tạo tự động bằng JS) -->
+    <div class="heart-bg-container" id="heartBgContainer"></div>
+
+    <!-- Thanh Điều Hướng (Navbar) -->
+    <nav class="navbar">
+        <div class="nav-logo">
+            <span class="logo-emoji">🐼</span> Bubu <i class="fa-solid fa-heart pulse-fast"></i> Dudu <span class="logo-emoji">🧸</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#hero"><i class="fa-solid fa-calendar-days"></i> Kỷ Niệm</a></li>
+            <li><a href="#profiles"><i class="fa-solid fa-user-friends"></i> Nhân Vật</a></li>
+            <li><a href="#gallery"><i class="fa-solid fa-images"></i> Khoảnh Khắc</a></li>
+            <li><a href="#interactive"><i class="fa-solid fa-mug-hot"></i> Tương Tác</a></li>
+        </ul>
+    </nav>
+
+    <!-- MÀN HÌNH CHÀO & BỘ ĐẾM NGÀY YÊU (Hero & Love Counter) -->
+    <section id="hero" class="section hero-section">
+        <div class="container">
+            <!-- Ảnh/GIF trung tâm của Bubu & Dudu -->
+            <div class="hero-gif-container">
+                <!-- BẠN CÓ THỂ THAY LINK GIF BUBU DUDU DƯỚI ĐÂY -->
+                <img src="https://media1.tenor.com/m/aMOxt0o16TQAAAAC/bubu-bubu-dudu.gif" alt="Bubu Dudu Climb Hug" class="hero-gif">
+            </div>
+
+            <!-- Khung Hồ sơ Cặp đôi (Avatars & Tên) -->
+            <div class="couple-profile-container">
+                <!-- Bạn Nam -->
+                <div class="couple-card boy-card">
+                    <div class="avatar-wrapper">
+                        <!-- THAY ẢNH ĐẠI DIỆN BẠN NAM TẠI ĐÂY -->
+                        <img src="https://media1.tenor.com/m/D2gu36EpULgAAAAC/bubu-dudu-bubu.gif" alt="Ảnh Gấu Bố" class="avatar-img">
+                        <span class="gender-badge boy"><i class="fa-solid fa-mars"></i></span>
+                    </div>
+                    <h3 class="couple-name" id="boyName">Gấu Bố</h3>
+                    <p class="couple-title">Chàng trai của tôi 💙</p>
+                </div>
+
+                <!-- Trái tim đập ở giữa -->
+                <div class="heart-pulse-wrapper">
+                    <div class="heart-icon-wrapper">
+                        <i class="fa-solid fa-heart main-heart-icon"></i>
+                    </div>
+                    <span class="heart-glow"></span>
+                </div>
+
+                <!-- Bạn Nữ -->
+                <div class="couple-card girl-card">
+                    <div class="avatar-wrapper">
+                        <!-- THAY ẢNH ĐẠI DIỆN BẠN NỮ TẠI ĐÂY -->
+                        <img src="https://media1.tenor.com/m/hoblaIrKqRgAAAAC/bubu-dudu.gif" alt="Ảnh Gấu Mẹ" class="avatar-img">
+                        <span class="gender-badge girl"><i class="fa-solid fa-venus"></i></span>
+                    </div>
+                    <h3 class="couple-name" id="girlName">Gấu Mẹ</h3>
+                    <p class="couple-title">Cô gái của tôi 💗</p>
+                </div>
+            </div>
+
+            <!-- Khung Đếm Ngày Yêu Nhau (Love Counter Card) -->
+            <div class="love-counter-card glass-card">
+                <div class="card-decor-top"><i class="fa-solid fa-cloud"></i> <i class="fa-solid fa-cloud"></i></div>
+                <h2 class="counter-header">Hành trình bên nhau</h2>
+                
+                <!-- Số ngày yêu lớn -->
+                <div class="main-days-count" id="mainDaysCount">
+                    Chúng mình đã bên nhau <span class="days-highlight" id="daysNumber">...</span> ngày
+                </div>
+
+                <!-- Đồng hồ thời gian thực chi tiết -->
+                <div class="time-details-grid">
+                    <div class="time-box">
+                        <span class="time-num" id="yearsNum">00</span>
+                        <span class="time-label">Năm</span>
+                    </div>
+                    <div class="time-box">
+                        <span class="time-num" id="monthsNum">00</span>
+                        <span class="time-label">Tháng</span>
+                    </div>
+                    <div class="time-box">
+                        <span class="time-num" id="daysNum">00</span>
+                        <span class="time-label">Ngày</span>
+                    </div>
+                    <div class="time-box">
+                        <span class="time-num" id="hoursNum">00</span>
+                        <span class="time-label">Giờ</span>
+                    </div>
+                    <div class="time-box">
+                        <span class="time-num" id="minutesNum">00</span>
+                        <span class="time-label">Phút</span>
+                    </div>
+                    <div class="time-box">
+                        <span class="time-num" id="secondsNum">00</span>
+                        <span class="time-label">Giây</span>
+                    </div>
+                </div>
+
+                <div class="card-decor-bottom"><i class="fa-solid fa-sparkles"></i> Lời hứa bên nhau trọn đời <i class="fa-solid fa-sparkles"></i></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- KHU VỰC 1: HỒ SƠ NHÂN VẬT (Character Profiles) -->
+    <section id="profiles" class="section profiles-section">
+        <div class="container">
+            <h2 class="section-title"><i class="fa-solid fa-paw"></i> Hồ Sơ Nhân Vật 🐾</h2>
+            <p class="section-subtitle">Gặp gỡ hai bạn gấu đáng yêu nhất hệ mặt trời!</p>
+
+            <div class="profiles-grid">
+                <!-- Bubu (Gấu Panda) -->
+                <div class="profile-card bubu-profile glass-card">
+                    <div class="profile-avatar-container">
+                        <!-- THAY LINK GIF/ẢNH BUBU TẠI ĐÂY -->
+                        <img src="https://media1.tenor.com/m/KwW0Y8bS2eMAAAAC/dare-aggie-dare-aggie-bunny.gif" alt="Bubu Panda" class="profile-avatar-img" id="bubuImg">
+                    </div>
+                    <div class="profile-tag panda-tag">Bubu 🐼</div>
+                    <div class="profile-info">
+                        <p class="profile-desc">Bubu là chú gấu Panda siêu ham ăn, dễ thương và rất hay dỗi dỗi. Nhưng thực chất Bubu cực kỳ thương Dudu và thích ăn trúc/trà sữa.</p>
+                        <ul class="profile-traits">
+                            <li><i class="fa-solid fa-cookie-bite"></i> Rất thích uống trà sữa và ăn bánh ngọt.</li>
+                            <li><i class="fa-solid fa-heart-crack"></i> Dễ dỗi nhưng chỉ cần Dudu dỗ là hết ngay.</li>
+                            <li><i class="fa-solid fa-face-kiss-wink-heart"></i> Có sở thích đặc biệt là ôm Dudu ngủ.</li>
+                        </ul>
+                    </div>
+                    <div class="interaction-area">
+                        <!-- Nút chọc Bubu -->
+                        <button class="btn btn-primary poke-btn" onclick="pokeCharacter('bubu')">Chọc Bubu 🐼</button>
+                        <!-- Bong bóng thoại xuất hiện khi bấm -->
+                        <div class="speech-bubble" id="bubuBubble"></div>
+                    </div>
+                </div>
+
+                <!-- Dudu (Gấu Nâu) -->
+                <div class="profile-card dudu-profile glass-card">
+                    <div class="profile-avatar-container">
+                        <!-- THAY LINK GIF/ẢNH DUDU TẠI ĐÂY -->
+                        <img src="https://media1.tenor.com/m/vUOMB6b9t8gAAAAC/bubu-dudu-sseeyall.gif" alt="Dudu Bear" class="profile-avatar-img" id="duduImg">
+                    </div>
+                    <div class="profile-tag brown-tag">Dudu 🧸</div>
+                    <div class="profile-info">
+                        <p class="profile-desc">Dudu là chú gấu nâu ngọt ngào, ấm áp, là "ngoan xinh yêu" của Bubu. Dudu luôn sẵn sàng làm đủ trò hề để dỗ dành mỗi khi Bubu dỗi.</p>
+                        <ul class="profile-traits">
+                            <li><i class="fa-solid fa-shield-heart"></i> Chiều chuộng Bubu vô điều kiện.</li>
+                            <li><i class="fa-solid fa-face-grin-tease"></i> Hay bày trò troll Bubu nhưng siêu sợ Bubu giận.</li>
+                            <li><i class="fa-solid fa-mug-hot"></i> Người tài trợ trà sữa cả đời cho Bubu.</li>
+                        </ul>
+                    </div>
+                    <div class="interaction-area">
+                        <!-- Nút chọc Dudu -->
+                        <button class="btn btn-secondary poke-btn" onclick="pokeCharacter('dudu')">Chọc Dudu 🧸</button>
+                        <!-- Bong bóng thoại xuất hiện khi bấm -->
+                        <div class="speech-bubble" id="duduBubble"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- KHU VỰC 2: KHOẢNH KHẮC NGỌT NGÀO (Gallery / Moments) -->
+    <section id="gallery" class="section gallery-section">
+        <div class="container">
+            <h2 class="section-title"><i class="fa-solid fa-heart"></i> Khoảnh Khắc Ngọt Ngào 💕</h2>
+            <p class="section-subtitle">Những giây phút hạnh phúc bên nhau của Bubu & Dudu</p>
+
+            <div class="gallery-grid" id="galleryGrid">
+                <!-- Các thẻ ảnh sẽ được tạo động từ file JavaScript để dễ cập nhật, 
+                     nhưng dưới đây là ví dụ cấu trúc của một card ảnh để bạn dễ hình dung -->
+            </div>
+        </div>
+    </section>
+
+    <!-- KHU VỰC 3: GÓC TƯƠNG TÁC MINI (Interactive Zone) -->
+    <section id="interactive" class="section interactive-section">
+        <div class="container">
+            <h2 class="section-title"><i class="fa-solid fa-candy-cane"></i> Góc Tương Tác Chữa Lành ☕</h2>
+            <p class="section-subtitle">Nhận một lời nhắn ngọt ngào hoặc lời khuyên đáng yêu hôm nay từ Bubu & Dudu!</p>
+
+            <div class="tea-box-container">
+                <!-- Ly trà sữa ngọt ngào tương tác -->
+                <div class="bubble-tea-wrapper" onclick="getMagicMessage()">
+                    <div class="cup-glow"></div>
+                    <div class="bubble-tea-svg">
+                        <!-- Một icon ly nước dễ thương hoặc SVG ly nước -->
+                        <i class="fa-solid fa-mug-hot bubble-tea-icon"></i>
+                    </div>
+                    <div class="click-me-label"><i class="fa-solid fa-hand-pointer"></i> Nhấp vào tớ đi!</div>
+                </div>
+
+                <!-- Hộp thoại hiển thị thông điệp -->
+                <div class="message-card-wrapper" id="messageCardWrapper">
+                    <div class="message-card glass-card">
+                        <div class="card-inner">
+                            <div class="message-icon"><i class="fa-solid fa-envelope-open-text"></i></div>
+                            <div class="message-author" id="messageAuthor">Bubu & Dudu gửi bạn:</div>
+                            <div class="message-text" id="messageText">"Hãy nhấp vào ly trà sữa thần kỳ phía trên để nhận một lời nhắn bí mật nhé! ✨"</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TRÌNH PHÁT NHẠC NỀN CASSETTE ĐÁNG YÊU (Music Player Widget) -->
+    <div class="music-player-container" id="musicPlayer">
+        <div class="music-player-toggle" onclick="togglePlayerCollapse()">
+            <i class="fa-solid fa-music"></i>
+        </div>
+        <div class="cassette-player glass-card">
+            <!-- Đĩa nhạc/Băng cassette quay -->
+            <div class="cassette-tape">
+                <div class="wheel left-wheel" id="leftWheel"></div>
+                <div class="wheel right-wheel" id="rightWheel"></div>
+            </div>
+            
+            <div class="player-info">
+                <div class="song-title" id="songTitle">Đang tải nhạc...</div>
+                <div class="song-artist">Bubu & Dudu Lofi Playlist 🎧</div>
+            </div>
+
+            <!-- Điều khiển nhạc -->
+            <div class="player-controls">
+                <button class="control-btn" onclick="prevSong()" title="Bài trước"><i class="fa-solid fa-backward-step"></i></button>
+                <button class="control-btn play-btn" id="playBtn" onclick="togglePlay()" title="Phát / Dừng"><i class="fa-solid fa-play"></i></button>
+                <button class="control-btn" onclick="nextSong()" title="Bài tiếp theo"><i class="fa-solid fa-forward-step"></i></button>
+            </div>
+
+            <!-- Thanh tiến trình nhạc -->
+            <div class="progress-container" onclick="setProgress(event)">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+
+            <!-- Volume điều khiển -->
+            <div class="volume-container">
+                <i class="fa-solid fa-volume-low"></i>
+                <input type="range" class="volume-slider" id="volumeSlider" min="0" max="1" step="0.05" value="0.5" oninput="changeVolume(this.value)">
+                <i class="fa-solid fa-volume-high"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- AUDIO ELEMENT CHÍNH (Nhạc sẽ được điều khiển bằng JS) -->
+    <audio id="bgAudio" loop></audio>
+
+    <!-- FOOTER XINH XẮN -->
+    <footer class="footer">
+        <p>Made with <i class="fa-solid fa-heart beat-slow text-pink"></i> for Bubu & Dudu fans</p>
+        <p class="copyright">© 2026 Bubu & Dudu Love Journey. All Rights Reserved.</p>
+    </footer>
+
+    <!-- File JavaScript chính -->
+    <script src="app.js"></script>
+</body>
+</html>
